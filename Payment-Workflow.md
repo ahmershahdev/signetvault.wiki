@@ -1,5 +1,3 @@
-# Payment workflow
-
 1. Each signer runs `signetvault keygen signer.key` on their own machine and shares the printed public key. Hold all three private keys separately.
 2. The coordinator creates the vault with those public keys. Each signer uses the same set of public keys in their own wallet database so that they can verify proposed payments independently.
 3. The coordinator funds and syncs the vault, builds a payment, and shares the Base64 partially signed Bitcoin transaction (PSBT) with two signers.

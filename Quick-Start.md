@@ -1,5 +1,3 @@
-# Quick start
-
 Install stable Rust, Node.js 22, and Bitcoin Core. Put the `bitcoind` binary on your PATH or set `BITCOIND_EXE` to its absolute path.
 
 ~~~sh

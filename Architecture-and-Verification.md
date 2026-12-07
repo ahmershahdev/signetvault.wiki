@@ -1,5 +1,3 @@
-# Architecture and verification
-
 | Component | Responsibility |
 | --- | --- |
 | `core` | BDK descriptor policy, PSBT validation, signing rules, fees, and privacy analysis |
