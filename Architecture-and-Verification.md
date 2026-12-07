@@ -7,6 +7,57 @@
 
 Signet is a shared Bitcoin test network. Regtest runs against a local node for reproducible testing. The default Signet service sees the wallet scripts it is asked to scan. A local Bitcoin Core node keeps those queries local. The privacy report flags patterns such as address reuse and likely change, which can have multiple explanations.
 
+## Architecture diagram
+
+```mermaid
+flowchart LR
+    Browser["React dashboard"] --> API["Local Axum coordinator"]
+    CLI["Rust CLI"] --> Wallet["BDK descriptor wallet"]
+    API --> Wallet
+    Wallet --> SQLite[("SQLite wallet and activity")]
+    Wallet --> Chain["Bitcoin Core or Signet Esplora"]
+    Wallet --> Draft["Base64 PSBT"]
+    Draft --> SignerA["Independent signer A"]
+    Draft --> SignerB["Independent signer B"]
+    SignerA --> Combine["Combine and verify approvals"]
+    SignerB --> Combine
+    Combine --> Wallet
+```
+
+The coordinator handles unsigned and signed PSBTs. Each signer reviews and signs independently with their own key.
+
+## Wallet data model
+
+```mermaid
+erDiagram
+    VAULT ||--|{ KEYCHAIN : tracks
+    VAULT ||--o{ ACTIVITY : shows
+    ACTIVITY ||--o{ APPROVAL : records
+    ACTIVITY o|--o{ ACTIVITY : fee_bumps
+    VAULT {
+        string network
+    }
+    KEYCHAIN {
+        string role
+        string public_descriptor
+        integer last_revealed_index
+    }
+    ACTIVITY {
+        string txid PK
+        string status
+        integer confirmations
+        integer sent_sats
+        integer received_sats
+        integer fee_sats
+    }
+    APPROVAL {
+        string fingerprint
+        integer signed_inputs
+    }
+```
+
+This is the logical model for the public wallet and history views. BDK persists descriptors, revealed address indexes, and chain data in SQLite. SignetVault stores submission data and fee-bump links in `signetvault_activity`, keyed by transaction ID. Approvals are part of the submission JSON.
+
 ## Run the checks
 
 ~~~sh
