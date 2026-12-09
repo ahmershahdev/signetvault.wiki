@@ -16,6 +16,15 @@ See the [repository README](https://github.com/ahmershahdev/signetvault/blob/mai
 
 [Mobile dashboard preview](https://raw.githubusercontent.com/ahmershahdev/signetvault/main/docs/images/mobile.png)
 
+## Walkthrough and write-ups
+
+[![SignetVault walkthrough video poster](https://ahmershah.dev/projects/signetvault/walkthrough.webp)](https://ahmershah.dev/projects/signetvault/walkthrough-720.mp4)
+
+- [Walkthrough video (1:33)](https://ahmershah.dev/projects/signetvault/walkthrough-720.mp4) records one payment on a local Bitcoin Core regtest node: two signers approve out of order, the coordinator combines and broadcasts, then a second payment is bumped with RBF and the wallet history is checked for privacy findings.
+- [Project page](https://ahmershah.dev/projects/signetvault) has the screenshots, stack and verification notes.
+- [Case study](https://ahmershah.dev/blogs/signetvault-case-study-2-of-3-multisig-coordinator-on-bitcoin-signet) covers the design, testing against Bitcoin Core, the public Signet payment, and the limits.
+- [A PSBT is a claim, not a fact](https://ahmershah.dev/blogs/a-psbt-is-a-claim-not-a-fact) explains the checks each signer makes before it signs.
+
 ## Plain-text reference
 
 - [llms.txt](https://raw.githubusercontent.com/ahmershahdev/signetvault/main/llms.txt) indexes the project documentation.
